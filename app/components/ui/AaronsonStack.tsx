@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 
 interface AaronsonStackProps {
@@ -85,4 +84,4 @@ export default function AaronsonStack({ themeClasses }: AaronsonStackProps) {
       </div>
     </div>
   );
-}
+} 

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 body {
-  background-color: #181818;
-  color: #d4d4d4;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 /* Custom scrollbar */
@@ -12,15 +12,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #181818;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #575757;
+  background: var(--secondary);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #777777;
+  background: var(--tertiary);
 }
 
 /* Pixelated effect for images */
@@ -35,8 +35,8 @@ html {
 
 /* Custom selection color */
 ::selection {
-  background-color: #c27c4d;
-  color: #181818;
+  background-color: var(--primary);
+  color: var(--background);
 }
 
 @keyframes fadeInDown {
@@ -73,8 +73,11 @@ html {
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #181818;
+  --foreground: #d4d4d4;
+  --primary: #c27c4d;
+  --secondary: #575757;
+  --tertiary: #777777;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -83,191 +86,3 @@ html {
     --foreground: #ededed;
   }
 }
-
-/* body { */
-/*   color: var(--custom-fg, var(--foreground)); */
-/*   background: var(--custom-bg, var(--background)); */
-/*   font-family: Arial, Helvetica, sans-serif; */
-/* } */
-/**/
-/* body.retro-mode { */
-/*   background: #000 !important; */
-/*   color: #00ff00 !important; */
-/*   font-family: 'Fira Mono', 'Consolas', 'Courier New', monospace !important; */
-/* } */
-/* body.retro-mode .min-h-screen, body.retro-mode .flex, body.retro-mode .rounded-lg, body.retro-mode .border, body.retro-mode .shadow, body.retro-mode .font-mono { */
-/*   border: 2px solid #00ff00 !important; */
-/*   box-shadow: none !important; */
-/* } */
-/* body.retro-mode .bg-black\/60, body.retro-mode .bg-\[\#232323\], body.retro-mode .bg-\[\#181818\], body.retro-mode .bg-\[\#D4D4D4\] { */
-/*   background: #000 !important; */
-/* } */
-/* body.retro-mode .text-black, body.retro-mode .text-\[\#D4D4D4\], body.retro-mode .text-\[\#A0A0A0\] { */
-/*   color: #00ff00 !important; */
-/* } */
-/* body.retro-mode .shadow, body.retro-mode .shadow-lg, body.retro-mode .shadow-xl { */
-/*   box-shadow: none !important; */
-/* } */
-/* body.retro-mode::before { */
-/*   content: ""; */
-/*   position: fixed; */
-/*   top: 0; left: 0; right: 0; bottom: 0; */
-/*   pointer-events: none; */
-/*   background: repeating-linear-gradient( */
-/*     to bottom, */
-/*     rgba(0,255,0,0.03) 0px, */
-/*     rgba(0,255,0,0.03) 1px, */
-/*     transparent 1px, */
-/*     transparent 4px */
-/*   ); */
-/*   z-index: 9999; */
-/* } */
-/**/
-/* body.alt-theme { */
-/*   background: #181c2f !important; */
-/*   color: #f3f6fa !important; */
-/* } */
-/* body.alt-theme .min-h-screen, body.alt-theme .flex, body.alt-theme .rounded-lg, body.alt-theme .border, body.alt-theme .shadow, body.alt-theme .font-mono { */
-/*   border-color: #6c63ff !important; */
-/* } */
-/* body.alt-theme .bg-black\/60, body.alt-theme .bg-\[\#232323\], body.alt-theme .bg-\[\#181818\], body.alt-theme .bg-\[\#D4D4D4\] { */
-/*   background: #23243a !important; */
-/* } */
-/* body.alt-theme .text-black, body.alt-theme .text-\[\#D4D4D4\], body.alt-theme .text-\[\#A0A0A0\] { */
-/*   color: #f3f6fa !important; */
-/* } */
-/* body.alt-theme .border-\[\#575757\] { */
-/*   border-color: #6c63ff !important; */
-/* } */
-/* body.alt-theme .bg-\[\#575757\] { */
-/*   background: #6c63ff !important; */
-/* } */
-/* body.alt-theme .hover\:bg-\[\#575757\]:hover { */
-/*   background: #6c63ff !important; */
-/* } */
-/* body.alt-theme .hover\:text-white:hover { */
-/*   color: #6c63ff !important; */
-/* } */
-/* body.alt-theme .text-\[\#575757\] { */
-/*   color: #6c63ff !important; */
-/* } */
-/* body.alt-theme .bg-\[\#c27c4d\] { */
-/*   background: #00bfae !important; */
-/* } */
-/* body.alt-theme .border-\[\#232323\] { */
-/*   border-color: #00bfae !important; */
-/* } */
-/* body.alt-theme .bg-\[\#A0A0A0\] { */
-/*   background: #6c63ff !important; */
-/* } */
-/* body.alt-theme .text-\[\#c27c4d\] { */
-/*   color: #00bfae !important; */
-/* } */
-/**/
-/* .min-h-screen, .flex, .rounded-lg, .border, .shadow, .font-mono { */
-/*   border-color: var(--custom-border, #575757) !important; */
-/* } */
-/* .bg-black\/60, .bg-\[\#232323\], .bg-\[\#181818\], .bg-\[\#D4D4D4\] { */
-/*   background: var(--custom-bg, #181818) !important; */
-/* } */
-/* .text-black, .text-\[\#D4D4D4\], .text-\[\#A0A0A0\] { */
-/*   color: var(--custom-fg, #D4D4D4) !important; */
-/* } */
-/* .border-\[\#575757\] { */
-/*   border-color: var(--custom-border, #575757) !important; */
-/* } */
-/* .bg-\[\#575757\] { */
-/*   background: var(--custom-border, #575757) !important; */
-/* } */
-/* .hover\:bg-\[\#575757\]:hover { */
-/*   background: var(--custom-border, #575757) !important; */
-/* } */
-/* .hover\:text-white:hover { */
-/*   color: var(--custom-accent, #c27c4d) !important; */
-/* } */
-/* .text-\[\#575757\] { */
-/*   color: var(--custom-border, #575757) !important; */
-/* } */
-/* .bg-\[\#c27c4d\] { */
-/*   background: var(--custom-accent, #c27c4d) !important; */
-/* } */
-/* .border-\[\#232323\] { */
-/*   border-color: var(--custom-accent, #232323) !important; */
-/* } */
-/* .bg-\[\#A0A0A0\] { */
-/*   background: var(--custom-border, #A0A0A0) !important; */
-/* } */
-/* .text-\[\#c27c4d\] { */
-/*   color: var(--custom-accent, #c27c4d) !important; */
-/* } */
-/**/
-/* body.light-mode { */
-/*   background: #f7f7fa !important; */
-/*   color: #232323 !important; */
-/* } */
-/* body.light-mode .min-h-screen, body.light-mode .flex, body.light-mode .rounded-lg, body.light-mode .border, body.light-mode .shadow, body.light-mode .font-mono { */
-/*   border-color: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .bg-black\/60, body.light-mode .bg-\[\#232323\], body.light-mode .bg-\[\#181818\], body.light-mode .bg-\[\#D4D4D4\] { */
-/*   background: #fff !important; */
-/* } */
-/* body.light-mode .text-black, body.light-mode .text-\[\#D4D4D4\], body.light-mode .text-\[\#A0A0A0\] { */
-/*   color: #232323 !important; */
-/* } */
-/* body.light-mode .border-\[\#575757\] { */
-/*   border-color: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .bg-\[\#575757\] { */
-/*   background: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .hover\:bg-\[\#575757\]:hover { */
-/*   background: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .hover\:text-white:hover { */
-/*   color: #c27c4d !important; */
-/* } */
-/* body.light-mode .text-\[\#575757\] { */
-/*   color: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .bg-\[\#c27c4d\] { */
-/*   background: #c27c4d !important; */
-/* } */
-/* body.light-mode .border-\[\#232323\] { */
-/*   border-color: #c27c4d !important; */
-/* } */
-/* body.light-mode .bg-\[\#A0A0A0\] { */
-/*   background: #cfcfe2 !important; */
-/* } */
-/* body.light-mode .text-\[\#c27c4d\] { */
-/*   color: #c27c4d !important; */
-/* } */
-/**/
-/* body.joker-theme { */
-/*   background: #1a1423 !important; */
-/*   color: #D4D4D4 !important; */
-/* } */
-/* body.joker-theme .min-h-screen, body.joker-theme .flex, body.joker-theme .rounded-lg, body.joker-theme .border, body.joker-theme .shadow, body.joker-theme .font-mono { */
-/*   border-color: #6e2e99 !important; */
-/* } */
-/* body.joker-theme .bg-black\/60, body.joker-theme .bg-\[\#232323\], body.joker-theme .bg-\[\#181818\], body.joker-theme .bg-\[\#D4D4D4\] { */
-/*   background: #22162b !important; */
-/* } */
-/* body.joker-theme .border-\[\#575757\], body.joker-theme .text-\[\#575757\] { */
-/*   border-color: #6e2e99 !important; */
-/*   color: #6e2e99 !important; */
-/* } */
-/* body.joker-theme .bg-\[\#575757\], body.joker-theme .hover\:bg-\[\#575757\]:hover { */
-/*   background: #6e2e99 !important; */
-/* } */
-/* body.joker-theme .hover\:text-white:hover { */
-/*   color: #3e7a3e !important; */
-/* } */
-/* body.joker-theme .border-\[\#232323\] { */
-/*   border-color: #3e7a3e !important; */
-/* } */
-/* body.joker-theme .bg-\[\#A0A0A0\] { */
-/*   background: #6e2e99 !important; */
-/* } */
-/* body.joker-theme .text-\[\#c27c4d\] { */
-/*   color: #b32d2e !important; */
-/* } */

@@ -1,14 +1,15 @@
 "use client";
-
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
 interface HeaderProps {
   jokerTheme: boolean;
   onToggleJokerTheme: () => void;
   themeClasses: {
+    bg: string;
+    text: string;
     border: string;
-    link: string;
+    hover: string;
   };
 }
 
@@ -21,39 +22,50 @@ export default function Header({
     <header className={`w-full border-b ${themeClasses.border}`}>
       <div className="mx-auto flex h-16 items-center justify-between px-12">
         <div className="font-bold tracking-wider">
-          <span
-            className="text-xl cursor-pointer"
-            onDoubleClick={onToggleJokerTheme}
-          >
+          <Link href="/" className="text-xl">
             HMZA
-          </span>
+          </Link>
         </div>
+
         <nav className="flex gap-6">
-          <a
+          <Link
+            href="/"
+            className="text-sm font-medium hover:text-white transition-colors"
+          >
+            HOME
+          </Link>
+          {/* <a */}
+          {/*   href="/#projects" */}
+          {/*   className="text-sm font-medium hover:text-white transition-colors" */}
+          {/* > */}
+          {/*   PROJECTS */}
+          {/* </a> */}
+          <Link
             href="/projects"
-            className={`text-sm font-medium transition-colors ${jokerTheme ? themeClasses.link : "hover:text-white"}`}
+            className="text-sm font-medium hover:text-white transition-colors"
           >
             PROJECTS
-          </a>
+          </Link>
           <Link
             href="/blogs"
-            className={`text-sm font-medium transition-colors ${jokerTheme ? themeClasses.link : "hover:text-white"}`}
+            className="text-sm font-medium hover:text-white transition-colors"
           >
             BLOGS
           </Link>
-          <a
+          <Link
             href="mailto:hello@example.com"
-            className={`text-sm font-medium transition-colors ${jokerTheme ? themeClasses.link : "hover:text-white"}`}
+            className="text-sm font-medium hover:text-white transition-colors"
           >
             CONTACT
-          </a>
+          </Link>
         </nav>
+
         <div className="flex items-center gap-4">
           <a
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className={`transition-colors ${jokerTheme ? themeClasses.link : "hover:text-white"}`}
+            className="hover:text-white transition-colors"
           >
             <Github className="h-5 w-5" />
             <span className="sr-only">GitHub</span>
@@ -62,7 +74,7 @@ export default function Header({
             href="https://linkedin.com"
             target="_blank"
             rel="noreferrer"
-            className={`transition-colors ${jokerTheme ? themeClasses.link : "hover:text-white"}`}
+            className="hover:text-white transition-colors"
           >
             <Linkedin className="h-5 w-5" />
             <span className="sr-only">LinkedIn</span>

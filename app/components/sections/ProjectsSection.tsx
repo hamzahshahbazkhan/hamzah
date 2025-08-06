@@ -1,53 +1,52 @@
 "use client";
-
-import { Github, ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { projects } from "../../projects";
+import Image from "next/image";
+import { Github, ExternalLink } from "lucide-react";
+import { useTheme } from "../../hooks/useTheme";
+import { getThemeClasses } from "../../utils/theme";
 
-interface ProjectsSectionProps {
-  jokerTheme: boolean;
-  themeClasses: {
-    button: string;
-    border: string;
-  };
-}
+export default function ProjectsSection() {
+  const { jokerTheme } = useTheme();
+  const themeClasses = getThemeClasses(jokerTheme);
 
-export default function ProjectsSection({
-  jokerTheme,
-  themeClasses,
-}: ProjectsSectionProps) {
   return (
-    <section id="projects" className="py-48 px-4">
-      <div className="max-w-3xl mx-auto">
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold tracking-tight">FEATURED WORK</h2>
-          <div className="h-[2px] w-16 bg-[#575757] mt-4"></div>
+    <section id="projects" className="py-8 px-4">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold tracking-tight">SELECTED WORK</h2>
+            <div className="h-[2px] w-16 bg-[#575757] mt-3"></div>
+          </div>
+          <a
+            href="/projects"
+            className="inline-block px-3 py-2 text-sm border border-[#575757] hover:bg-[#575757] hover:text-white transition-all duration-300 ease-in-out transform hover:-translate-y-1"
+          >
+            VIEW ALL
+          </a>
         </div>
-        <div className="grid gap-16">
+        <div className="grid md:grid-cols-2 gap-6">
           {projects
             .filter((p) => p.featured)
             .map((project) => (
               <div
                 key={project.id}
-                className="grid md:grid-cols-2 gap-8 border-b border-[#575757] pb-16"
+                className="border border-[#575757] p-4 rounded-lg hover:bg-[#232323] transition-colors"
               >
-                <div className="aspect-video w-full overflow-hidden bg-[#232323] border border-[#575757] transition-transform duration-300 ease-in-out hover:scale-110 shadow-xl shadow-black/50">
+                <div className=" w-full overflow-hidden bg-[#232323] border border-[#575757] transition-transform duration-300 ease-in-out hover:scale-105 shadow-xl shadow-black/50 mb-3">
                   <Image
                     src={project.image}
-                    // src="/Stegaknows.png"
                     alt={project.title}
-                    width={380}
-                    height={180}
-                    className="h-full w-full object-fill grayscale-25 hover:grayscale-0 transition-all duration-500 drop-shadow-lg"
+                    width={320}
+                    height={120}
+                    className="w-full h-auto object-contain grayscale hover:grayscale-0 transition-all duration-500 drop-shadow-lg"
                   />
                 </div>
-                <div className="flex flex-col justify-center">
-                  <div className="inline-block px-2 py-1 text-xs border border-[#575757] mb-2">
-                    FEATURED PROJECT
-                  </div>
-                  <h3 className="text-xl font-bold mb-4">{project.title}</h3>
-                  <p className="mb-6 text-[#A0A0A0]">{project.description}</p>
-                  <div className="mb-6 flex flex-wrap gap-2">
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold">{project.title}</h3>
+                  <p className="text-sm text-[#A0A0A0]">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech, idx) => (
                       <span key={tech} className="text-xs text-[#A0A0A0]">
                         {tech}
@@ -57,7 +56,7 @@ export default function ProjectsSection({
                       </span>
                     ))}
                   </div>
-                  <div className="flex gap-4">
+                  <div className="flex gap-4 pt-2">
                     <a
                       href={project.codeUrl}
                       target="_blank"
@@ -80,15 +79,14 @@ export default function ProjectsSection({
                 </div>
               </div>
             ))}
-
-          <div className=" flex  w-full">
-            <a
-              href="/projects"
-              className={`inline-block px-4 py-2 border ${jokerTheme ? themeClasses.button : themeClasses.border + " hover:bg-[#575757] hover:text-white"} transition-all duration-300 ease-in-out transform hover:-translate-y-1`}
-            >
-              VIEW MORE
-            </a>
-          </div>
+        </div>
+        <div className="flex justify-center mt-8">
+          <a
+            href="/projects"
+            className="inline-block px-4 py-2 text-sm border border-[#575757] hover:bg-[#575757] hover:text-white transition-all duration-300 ease-in-out transform hover:-translate-y-1"
+          >
+            VIEW MORE
+          </a>
         </div>
       </div>
     </section>
