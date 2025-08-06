@@ -28,7 +28,7 @@ export default function HeroSection() {
               <h1 className="text-3xl font-bold tracking-tighter md:text-4xl animate-fade-in-down">
                 <span className="block">HAMZAH KHAN</span>
               </h1>
-              <div className="h-[2px] w-24 bg-[#c27c4d] grayscale-50 my-3 mx-auto md:mx-0"></div>
+              <div className="h-[2px] w-24 bg-[#575757] grayscale-50 my-3 mx-auto md:mx-0"></div>
             </div>
             <p className="text-base leading-relaxed">
               Hey, I’m Hamzah. I build things I actually want to use.

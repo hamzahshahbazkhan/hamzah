@@ -46,14 +46,14 @@ export default function Header({
           >
             PROJECTS
           </Link>
+          {/* <Link */}
+          {/*   href="/blogs" */}
+          {/*   className="text-sm font-medium hover:text-white transition-colors" */}
+          {/* > */}
+          {/*   BLOGS */}
+          {/* </Link> */}
           <Link
-            href="/blogs"
-            className="text-sm font-medium hover:text-white transition-colors"
-          >
-            BLOGS
-          </Link>
-          <Link
-            href="mailto:hello@example.com"
+            href="/contact"
             className="text-sm font-medium hover:text-white transition-colors"
           >
             CONTACT
@@ -69,15 +69,6 @@ export default function Header({
           >
             <Github className="h-5 w-5" />
             <span className="sr-only">GitHub</span>
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            <Linkedin className="h-5 w-5" />
-            <span className="sr-only">LinkedIn</span>
           </a>
         </div>
       </div>
