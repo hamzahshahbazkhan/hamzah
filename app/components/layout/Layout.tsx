@@ -21,22 +21,21 @@ export default function Layout({ children, showFooter = true }: LayoutProps) {
       className={`min-h-screen flex flex-col ${themeClasses.bg} ${themeClasses.text} font-mono`}
     >
       <PixelBackground />
-      
+
       <div className="relative z-10 flex flex-col min-h-screen">
         <AaronsonStack themeClasses={themeClasses} />
-        
+
         <Header
           jokerTheme={jokerTheme}
           onToggleJokerTheme={toggleJokerTheme}
           themeClasses={themeClasses}
         />
-        
-        <main className="flex-grow animate-fade-in">
-          {children}
-        </main>
-        
+
+        <main className="flex-grow animate-fade-in">{children}</main>
+
         {showFooter && <Footer themeClasses={themeClasses} />}
       </div>
     </div>
   );
-} 
+}
+

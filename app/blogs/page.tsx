@@ -28,8 +28,6 @@ export default function BlogsPage() {
       })
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-    console.log("Processed posts:", posts);
-
     return (
       <Layout>
         <section className="py-16 px-4">
@@ -76,4 +74,3 @@ export default function BlogsPage() {
     );
   }
 }
-
